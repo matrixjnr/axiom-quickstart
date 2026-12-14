@@ -87,4 +87,4 @@ versioning policy in more detail.
 - **Identity:** replace `DevTokens` and `AuthController` with your identity provider; keep `JwtSecurity` and point it at your issuer/audience or a `JwksSource`.
 - **Config:** read environment variables in `main` and pass typed values down; Axiom has no configuration file format by design.
 
-See the guides at [Observer Zero](https://observer-zero.pages.dev/guides) for a walkthrough of each layer.
+See the guides at [Observer Zero](https://observer-zero.jonnyeinstein.workers.dev/guides) for a walkthrough of each layer.
