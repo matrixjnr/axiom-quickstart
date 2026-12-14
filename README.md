@@ -62,6 +62,24 @@ curl -H "Authorization: Bearer <token>" -H 'Content-Type: application/json' \
 
 The OpenAPI document is at `/openapi.json`, Swagger UI at `/docs`.
 
+## Deploying
+
+The application is a plain JVM process: build the distribution with `./gradlew installDist`
+and run `build/install/axiom-quickstart/bin/axiom-quickstart`. `Dockerfile` packages that
+distribution (Docker was not available where it was written, so the image build is
+unverified), and `deploy/kubernetes.yaml` shows health probes on the management port,
+resource limits and a graceful termination window.
+
+| Variable | Meaning |
+| --- | --- |
+| `PORT` | API port, 8080 by default |
+| `MANAGEMENT_PORT` | Health and metrics port; 0 (allocated) by default |
+| `AXIOM_JWT_SECRET` | HS256 secret, at least 32 bytes |
+
+Keep the management port private: it serves unauthenticated health and metrics by design.
+Axiom's production guide in the framework repository covers TLS, proxies, capacity and the
+versioning policy in more detail.
+
 ## Replacing the demo parts
 
 - **Database:** swap `QuickstartApplication.dataSource()` for your `DataSource` (Axiom never owns the pool) and add migrations.

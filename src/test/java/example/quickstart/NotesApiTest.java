@@ -46,7 +46,7 @@ class NotesApiTest {
   @Test
   void tokensGateEveryNoteRouteAndRolesSeparateAdmin() throws Exception {
     try (var source = QuickstartApplication.dataSource()) {
-      var app = ApplicationConfig.create(source, "test-secret-that-is-at-least-32-bytes");
+      var app = ApplicationConfig.create(source, "test-secret-that-is-at-least-32-bytes", 0);
       try (var client = TestClient.start(app)) {
         assertThat(send(client, null, "GET", "/notes", null).status()).isEqualTo(401);
         assertThat(send(client, "not-a-token", "GET", "/notes", null).status()).isEqualTo(401);

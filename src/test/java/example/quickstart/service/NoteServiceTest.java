@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 class NoteServiceTest {
   /** Builds the schema through the composition root, then closes it again. */
   private static NoteService service(DataSource source) {
-    ApplicationConfig.create(source, "test-secret-that-is-at-least-32-bytes").close();
+    ApplicationConfig.create(source, "test-secret-that-is-at-least-32-bytes", 0).close();
     return new NoteService(new JdbcNoteRepository(source));
   }
 

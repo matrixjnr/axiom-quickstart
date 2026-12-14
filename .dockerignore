@@ -1,0 +1,6 @@
+.gradle
+.git
+.idea
+src
+build/*
+!build/install

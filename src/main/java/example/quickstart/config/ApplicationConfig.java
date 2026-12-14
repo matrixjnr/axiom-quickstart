@@ -30,14 +30,14 @@ public final class ApplicationConfig {
   private ApplicationConfig() {}
 
   /** A configured, unstarted application. */
-  public static Application create(DataSource source, String jwtSecret) {
+  public static Application create(DataSource source, String jwtSecret, int managementPort) {
     schema(source);
     var app = Axiom.create();
     app.maxRequestBody(16 * 1024);
     app.metrics(MetricsRegistry.create());
     var jdbc = Jdbc.builder(app, source).maxConnections(4).build().register();
     Health.builder(app).build();
-    app.management(ManagementOptions.of(0));
+    app.management(ManagementOptions.of(managementPort));
 
     var security = new JwtSecurity(jwtSecret, ApplicationConfig.ISSUER, ApplicationConfig.AUDIENCE);
     var tokens = new DevTokens(jwtSecret, ISSUER, AUDIENCE);

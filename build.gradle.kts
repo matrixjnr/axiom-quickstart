@@ -7,7 +7,8 @@ group = "com.jsgalactic.quickstart"
 version = "1.0.0"
 
 repositories {
-    // Axiom is installed locally by ../axiom/scripts/publish-local until 0.1.0 is on Central.
+    // Axiom is installed locally with ./gradlew publishToMavenLocal in the axiom checkout
+    // until 0.1.0 is on Central.
     mavenLocal()
     mavenCentral()
 }

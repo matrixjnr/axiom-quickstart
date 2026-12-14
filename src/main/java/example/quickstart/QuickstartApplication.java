@@ -37,11 +37,21 @@ public final class QuickstartApplication {
     return configured;
   }
 
+  /** Port of the API listener, {@code PORT} or 8080. */
+  public static int port() {
+    return Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
+  }
+
+  /** Port of the health and metrics listener, {@code MANAGEMENT_PORT} or an allocated port. */
+  public static int managementPort() {
+    return Integer.parseInt(System.getenv().getOrDefault("MANAGEMENT_PORT", "0"));
+  }
+
   public static void main(String[] args) throws Exception {
     try (var source = dataSource()) {
       Application app =
-          ApplicationConfig.create(source, jwtSecret()).closeOnJvmShutdown();
-      Server server = app.listen(8080);
+          ApplicationConfig.create(source, jwtSecret(), managementPort()).closeOnJvmShutdown();
+      Server server = app.listen(port());
       System.out.println("Notes API on http://127.0.0.1:" + server.localAddress().getPort());
       System.out.println(
           "Management on http://127.0.0.1:"
