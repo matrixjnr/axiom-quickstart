@@ -11,6 +11,7 @@ import com.jsgalactic.axiom.openapi.SecurityScheme;
 import com.jsgalactic.axiom.openapi.ui.SwaggerUi;
 import example.quickstart.dto.NewNoteRequest;
 import example.quickstart.repository.JdbcNoteRepository;
+import example.quickstart.security.BearerAccess;
 import example.quickstart.security.DevTokens;
 import example.quickstart.security.JwtSecurity;
 import example.quickstart.service.NoteService;
@@ -29,15 +30,30 @@ import javax.sql.DataSource;
 public final class ApplicationConfig {
   private ApplicationConfig() {}
 
-  /** A configured, unstarted application. */
+  /** A configured, unstarted application with an open metrics scrape. */
   public static Application create(DataSource source, String jwtSecret, int managementPort) {
+    return create(source, jwtSecret, managementPort, null);
+  }
+
+  /**
+   * A configured, unstarted application.
+   *
+   * @param managementToken when set, /metrics requires it as a bearer token; health stays open
+   */
+  public static Application create(
+      DataSource source, String jwtSecret, int managementPort, String managementToken) {
     schema(source);
     var app = Axiom.create();
     app.maxRequestBody(16 * 1024);
     app.metrics(MetricsRegistry.create());
     var jdbc = Jdbc.builder(app, source).maxConnections(4).build().register();
     Health.builder(app).build();
-    app.management(ManagementOptions.of(managementPort));
+    var management = ManagementOptions.of(managementPort);
+    if (managementToken != null && !managementToken.isBlank()) {
+      management =
+          management.toBuilder().metricsAccess(BearerAccess.require(managementToken)).build();
+    }
+    app.management(management);
 
     var security = new JwtSecurity(jwtSecret, ApplicationConfig.ISSUER, ApplicationConfig.AUDIENCE);
     var tokens = new DevTokens(jwtSecret, ISSUER, AUDIENCE);

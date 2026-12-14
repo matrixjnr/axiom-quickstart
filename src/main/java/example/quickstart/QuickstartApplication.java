@@ -50,7 +50,9 @@ public final class QuickstartApplication {
   public static void main(String[] args) throws Exception {
     try (var source = dataSource()) {
       Application app =
-          ApplicationConfig.create(source, jwtSecret(), managementPort()).closeOnJvmShutdown();
+          ApplicationConfig.create(
+                  source, jwtSecret(), managementPort(), System.getenv("MANAGEMENT_TOKEN"))
+              .closeOnJvmShutdown();
       Server server = app.listen(port());
       System.out.println("Notes API on http://127.0.0.1:" + server.localAddress().getPort());
       System.out.println(

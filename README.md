@@ -75,6 +75,7 @@ resource limits and a graceful termination window.
 | `PORT` | API port, 8080 by default |
 | `MANAGEMENT_PORT` | Health and metrics port; 0 (allocated) by default |
 | `AXIOM_JWT_SECRET` | HS256 secret, at least 32 bytes |
+| `MANAGEMENT_TOKEN` | When set, `/metrics` requires it as a bearer token (health probes stay open) |
 
 Keep the management port private: it serves unauthenticated health and metrics by design.
 Axiom's production guide in the framework repository covers TLS, proxies, capacity and the
